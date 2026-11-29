@@ -89,7 +89,7 @@ function gioco(article) {
         </figure>
       </div>
     </div>
-    <p class="feature-note">Nella formula usa il margine in forma decimale. Ad esempio, 5% diventa 0,05. Il risultato è una media teorica, senza puntate reali o esiti casuali.</p>
+    <p class="feature-note">Per utilizzare la formula, dividi il margine percentuale per 100 (ad esempio, 5% = 0,05). Il risultato rappresenta la perdita media attesa, non quella effettiva.</p>
   `) + section('indipendenza', 'Dalla probabilità alla perdita media', `
     <p class="formula"><strong>E(X) = Σ xᵢ × pᵢ</strong></p>
     <p>X è il risultato netto di una giocata. xᵢ è uno dei possibili esiti, pᵢ è la sua probabilità e Σ indica che si sommano tutti i prodotti. Le probabilità sommano a 1.</p>
