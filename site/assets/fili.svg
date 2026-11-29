@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" fill="none">
+  <defs>
+    <pattern id="carta" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 7.5H8" stroke="#f9e8d0" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <path fill="#73303b" d="M0 0h640v520H0z"/>
+  <path fill="url(#carta)" d="M0 0h640v520H0z"/>
+  <path d="M28 48V24h24m536 0h24v24m0 424v24h-24m-536 0H28v-24" stroke="#f1d8bb" stroke-width="1.4"/>
+  <g stroke="#e1a490" stroke-width="1.5">
+    <path d="M65 85c96 0 104 88 198 132s154 22 182 70c24 40 10 94-27 121s-89 20-115-14"/>
+    <path d="M65 118c86 0 106 83 191 124s136 15 162 53c25 35 12 78-23 102s-66 19-89-2"/>
+    <path d="M65 145c87 2 120 78 192 117s124 10 146 41c21 29 8 65-20 82s-46 16-68 6"/>
+    <path d="M65 393c105 1 145-137 212-175 73-42 147-41 198 28s23 153-46 191c-66 36-126 7-148-39"/>
+    <path d="M65 421c116 4 151-135 220-180s151-42 190 27c34 58 11 128-53 156-61 27-113 2-133-37"/>
+    <path d="M65 449c124 3 166-145 234-185 59-36 116-22 147 20 35 49 9 110-38 129-50 20-92 4-110-31"/>
+  </g>
+  <path d="M63 268c87-12 140-22 209 12 51 26 67 74 51 113-12 29-34 45-64 50-60 9-97-49-82-97 21-69 119-145 247-160 65-8 114 4 153 46" stroke="#4f2029" stroke-width="29" stroke-linecap="round"/>
+  <path d="M63 263c87-12 140-22 209 12 51 26 67 74 51 113-12 29-34 45-64 50-60 9-97-49-82-97 21-69 119-145 247-160 65-8 114 4 153 46" stroke="#f3d6b1" stroke-width="20" stroke-linecap="round"/>
+  <path d="M63 263c87-12 140-22 209 12 51 26 67 74 51 113-12 29-34 45-64 50-60 9-97-49-82-97 21-69 119-145 247-160 65-8 114 4 153 46" stroke="#9f5c4a" stroke-width="1.6" stroke-dasharray="3 4"/>
+  <path d="M423 181c67-13 111 0 155 46M425 190c63-12 111 5 153 43" stroke="#fff0d1" stroke-opacity=".64" stroke-width="1.2"/>
+  <path d="M514 84h62m-31-6v12m-31 18h62m-22-6v12" stroke="#e1a490" stroke-width="1"/>
+</svg>
