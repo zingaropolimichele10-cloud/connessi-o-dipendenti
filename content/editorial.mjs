@@ -1,7 +1,8 @@
 export const survey = [
   { name: 'Alcol', value: 75, detail: 'Quota di studenti che riferisce consumo di alcol almeno una volta durante l’anno.' },
   { name: 'Sigarette elettroniche', value: 41, detail: 'Quota di studenti che riferisce l’uso di sigarette elettroniche durante l’anno.' },
-  { name: 'Sigarette tradizionali', value: 37, detail: 'Quota di studenti che riferisce di aver fumato sigarette tradizionali durante l’anno.' },
+  { name: 'Sigarette: almeno una volta nell’anno', value: 37, detail: 'Quota di studenti che riferisce di aver fumato sigarette tradizionali almeno una volta nell’anno. Include chi ha fumato ogni giorno.' },
+  { name: 'Sigarette: consumo quotidiano', value: 20, detail: 'Quota di studenti che riferisce di aver fumato almeno una sigaretta tradizionale al giorno durante l’anno.' },
   { name: 'Sigarette senza combustione', value: 16, detail: 'Quota di studenti che riferisce l’uso di sigarette senza combustione durante l’anno.' },
 ];
 export const services = [
@@ -77,8 +78,8 @@ export const scenarios = [
 ];
 
 export const recovery = [
-  { title: 'Riconoscere la difficoltà', detail: 'Accorgersi che un comportamento è difficile da controllare e interferisce con il proprio benessere.' },
   { title: 'Chiedere aiuto', detail: 'Parlare con un adulto di fiducia, con il medico o con un servizio pubblico per le dipendenze.' },
+  { title: 'Riconoscere la difficoltà', detail: 'Accorgersi che un comportamento è difficile da controllare e interferisce con il proprio benessere.' },
   { title: 'Ricevere una valutazione', detail: 'Un’équipe può valutare bisogni, difficoltà e risorse della persona.' },
   { title: 'Costruire un percorso', detail: 'I professionisti concordano con la persona un percorso adatto alla sua situazione.' },
   { title: 'Sostenere nel tempo', detail: 'Il sostegno e il confronto con i professionisti possono continuare anche dopo una difficoltà o una ricaduta.' },
@@ -127,7 +128,11 @@ export const articles = {
     title: ['Siamo davvero', 'liberi?'],
     lead: 'Conoscere le conseguenze di un’azione non garantisce di riuscire a evitarla. Che cosa occorre per poter dire di aver scelto?',
     argument: 'La possibilità formale di prendere una decisione e la capacità concreta di controllare un comportamento sono due cose diverse. Sostegno e informazioni possono aiutare una persona a partecipare alle decisioni sulle proprie cure.',
-    film: 'Jim Bennett insegna letteratura e accumula debiti di gioco. Quando prende denaro in prestito da persone pericolose, le conseguenze raggiungono anche chi gli sta vicino. Il film mette in tensione ciò che Jim sa dei rischi e ciò che continua a fare. Possiamo chiederci quali possibilità abbia di fermarsi e quali responsabilità abbia nei confronti degli altri, senza trasformare la sua storia in una diagnosi.',
+    films: [
+      { year: 1974, director: 'Karel Reisz', synopsis: 'Axel Freed insegna letteratura a New York. Accumula debiti al gioco e, quando sua madre gli dà il denaro per saldarli, lo usa per tentare un’altra vincita.' },
+      { year: 2014, director: 'Rupert Wyatt', synopsis: 'Jim Bennett insegna letteratura e accumula debiti di gioco. Chiede denaro in prestito a persone pericolose e le conseguenze raggiungono anche chi gli sta vicino.' },
+    ],
+    filmReflection: 'Axel e Jim conoscono il rischio e continuano a giocare. In entrambi i film possiamo chiederci se scegliere di puntare significhi anche riuscire a fermarsi. Che responsabilità hanno verso le persone coinvolte? Quali possibilità hanno di cambiare direzione?',
   },
   scroll: {
     title: ['Prigionieri', 'dello scroll?'],

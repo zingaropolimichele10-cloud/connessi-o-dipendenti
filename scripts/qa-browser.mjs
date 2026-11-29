@@ -128,10 +128,31 @@ try {
   assert.notEqual(await page.locator('.skip-link').evaluate(link => getComputedStyle(link).outlineStyle), 'none');
   await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'contenuto');
-  await page.getByRole('link', { name: 'Esplora il percorso' }).click();
+  await page.getByRole('navigation', { name: 'Esplora il progetto' }).getByRole('link', { name: 'Capitoli', exact: true }).click();
   assert.equal(new URL(page.url()).hash, '#capitoli');
   await page.getByRole('link', { name: /Quando perdiamo il controllo/ }).first().click();
   assert.match(page.url(), /capitoli\/meccanismi\/$/);
+  const title = page.locator('.chapter-hero h1');
+  for (const width of [320, 375, 414, 480, 507, 600, 640, 667, 735, 736, 737, 768, 820, 834, 1024]) {
+    await page.setViewportSize({ width, height: 820 });
+    await verifyWidth(page, `Titolo capitolo 01 a ${width} px`);
+    const gap = await title.evaluate(h1 => {
+      const bounds = element => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return Array.from(range.getClientRects());
+      };
+      const first = bounds(h1.querySelector('span'));
+      const second = bounds(h1.querySelector('em'));
+      return Math.min(...second.map(rect => rect.top)) - Math.max(...first.map(rect => rect.bottom));
+    });
+    assert.ok(gap >= 0, `Titolo capitolo 01 a ${width} px: sovrapposizione di ${-gap} px`);
+    if (width === 507 || width === 640) {
+      await page.locator('.chapter-hero').screenshot({ path: join(screenshots, `titolo-finestra-${width}.png`) });
+    }
+  }
+  interactions.push('Titolo del capitolo 01 verificato a 15 larghezze da 320 a 1024 px');
+  await page.setViewportSize(viewports[0].viewport);
   await page.locator('.article-nav a[href="#ciclo"]').click();
   const cycle = page.locator('[data-explorer]').first();
   await cycle.getByRole('radio', { name: 'Stimolo' }).focus();
@@ -196,27 +217,45 @@ try {
     ['goldoni', '[name="personaggi"] summary'],
     ['liberta', '.reflection summary'],
     ['diritto', '#legalita summary'],
-    ['sostegno', '.recovery-steps summary'],
+    ['sostegno', '.support-actions summary'],
   ]) {
     await visit(page, `capitoli/${path}/`);
     const disclosure = page.locator(selector).last();
     await disclosure.click();
     assert.equal(await disclosure.evaluate(summary => summary.parentElement.open), true);
   }
-  interactions.push('Disclosures di scienze, italiano, filosofia, diritto e recupero');
+  const support = page.locator('.support-actions details');
+  assert.equal(await support.count(), 5);
+  await support.first().locator('summary').click();
+  assert.equal(await page.locator('.support-actions details[open]').count(), 2);
+  await visit(page, 'capitoli/liberta/');
+  const editions = page.locator('.film-editions > section');
+  assert.deepEqual(await editions.locator('h4').allTextContents(), ['1974 · Karel Reisz', '2014 · Rupert Wyatt']);
+  const sameLine = () => editions.evaluateAll(items => items[0].getBoundingClientRect().top === items[1].getBoundingClientRect().top);
+  assert.equal(await sameLine(), true);
+  await page.setViewportSize(viewports[1].viewport);
+  assert.equal(await sameLine(), true);
+  await page.setViewportSize(viewports[2].viewport);
+  assert.equal(await sameLine(), false);
+  await page.setViewportSize(viewports[0].viewport);
+  interactions.push('Disclosures dei capitoli, azioni di aiuto indipendenti e confronto dei film a una e due colonne');
 
   await visit(page, 'quiz/');
   const question = page.locator('[data-question]').first();
   await question.locator('.option').first().click();
   await question.getByRole('button', { name: 'Verifica risposta' }).click();
   assert.equal(await question.locator('[data-state]').textContent(), 'Risposta da rivedere.');
+  const review = question.getByRole('link', { name: /Rileggi/ });
+  assert.equal(await review.isVisible(), true);
+  assert.equal(await review.getAttribute('href'), '../capitoli/meccanismi/');
   await question.locator('.option').nth(1).click();
   await question.getByRole('button', { name: 'Verifica risposta' }).click();
   assert.equal(await question.locator('[data-state]').textContent(), 'Risposta corretta.');
   assert.match(await page.locator('[data-quiz-count]').textContent(), /^1 di 12/);
-  await question.getByRole('link', { name: 'Domanda successiva' }).click();
-  assert.equal(new URL(page.url()).hash, '#domanda-2');
-  await question.getByRole('link', { name: 'Domanda successiva' }).scrollIntoViewIfNeeded();
+  assert.equal(await review.isVisible(), false);
+  assert.equal(await question.locator('[data-explanation]').isVisible(), true);
+  assert.equal(await page.getByRole('link', { name: 'Domanda successiva' }).count(), 0);
+  await question.locator('button').scrollIntoViewIfNeeded();
   await page.screenshot({ path: join(screenshots, 'dettaglio-desktop-quiz.png') });
   for (const other of (await page.locator('[data-question]').all()).slice(1)) {
     const correct = Number(await other.getAttribute('data-correct'));

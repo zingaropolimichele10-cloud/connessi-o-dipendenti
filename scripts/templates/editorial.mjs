@@ -7,7 +7,7 @@ import {
 import { approfondimenti, articolo32, consenso, indicatoriComportamentali } from '../../content/approfondimenti.mjs';
 import { feedScore } from '../../site/assets/calcoli.js';
 import { artwork, learningDiagram } from './artwork.mjs';
-import { chapterTurn, connections, disciplineLine, escapeHtml as e, layout } from './shared.mjs';
+import { chapterTurn, disciplineLine, escapeHtml as e, layout } from './shared.mjs';
 
 const base = '../../';
 const section = (id, title, markup) => `<section id="${id}" class="feature" aria-labelledby="${id}-heading">
@@ -37,19 +37,10 @@ function dati() {
       <div class="survey-scale" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
       <ul class="survey-bars" role="list">${bars}</ul>
     </figure>
-    ${note('La stessa persona può comparire in più categorie, quindi le percentuali non vanno sommate.')}
-    <div class="survey-spotlight"><strong>20%</strong><div>
-      <p>Quota di studenti che riferisce di aver fumato almeno una sigaretta al giorno durante l’anno. È un indicatore di frequenza, distinto dall’aver fumato almeno una volta.</p>
-      <details class="smoking-comparison">
-        <summary>Confronta le frequenze</summary>
-        <dl><div><dt>Almeno una volta nell’anno</dt><dd>37%</dd></div><div><dt>Almeno una sigaretta al giorno</dt><dd>20%</dd></div></dl>
-        <p>Le percentuali descrivono la stessa popolazione. Il fumo quotidiano è compreso nel consumo nell’anno.</p>
-      </details>
-    </div></div>
+    ${note('La stessa persona può comparire in più categorie, quindi le percentuali non vanno sommate. Queste quote descrivono consumi dichiarati. Da sole non indicano quante persone hanno una dipendenza.')}
   `) + section('comportamenti', 'Gioco d’azzardo e uso di Internet', `
     <p>Queste quote si riferiscono all’intera popolazione studentesca di 15–19 anni considerata da ESPAD Italia 2025. Il grafico dei consumi e gli indicatori qui sotto derivano dalle risposte degli studenti.</p>
     <dl class="behavior-ledger">${indicatoriComportamentali.map(item => `<div><dt>${e(item.label)}</dt><dd><strong>${e(item.value)}</strong>${paragraph(item.context)}</dd></div>`).join('')}</dl>
-    ${note('Partecipazione al gioco e uso di Internet a rischio sono indicatori diversi. La rilevazione descrive una popolazione e non sostituisce una valutazione clinica.')}
   `) + section('servizi', 'Servizi e prevenzione', `
     <p>Italia, 2025. I dati distinguono organizzazione territoriale, assistenza e prevenzione.</p>
     <dl class="metrics">${services.map(item => `<div><dt>${e(item.label)}</dt><dd>${item.value}</dd></div>`).join('')}</dl>
@@ -136,7 +127,13 @@ function liberta(article) {
     ${paragraph(article.argument)}
     ${learningDiagram('liberta')}
     <div class="argument-notes">${philosophyArguments.map(item => `<section><h3>${e(item.title)}</h3>${paragraph(item.text)}</section>`).join('')}</div>
-    <div class="film-strip"><h3><cite>The Gambler</cite></h3><p class="film-meta">Il film discusso qui · 2014, Rupert Wyatt</p>${paragraph(article.film)}</div>
+    <section class="film-strip" aria-labelledby="gambler-heading">
+      <h3 id="gambler-heading"><cite>The Gambler</cite></h3>
+      <div class="film-editions">${article.films.map(film => `<section>
+        <h4>${film.year} · ${e(film.director)}</h4>${paragraph(film.synopsis)}
+      </section>`).join('')}</div>
+      <p class="film-reflection">${e(article.filmReflection)}</p>
+    </section>
   `) + section('riflessione', 'Tre domande da portare con sé', `
     <div class="reflection">${reflection.map(item => disclosure(item.question, paragraph(item.cue))).join('')}</div>
   `);
@@ -160,7 +157,7 @@ function scroll(article) {
         <span data-feed-label>${e(feed.label)}</span><strong>${e(feed.name)}</strong><span data-feed-score>${initial.reaction} × ${feed.reaction} + ${initial.duration} × ${feed.duration} = ${feedScore(feed.reaction, feed.duration, initial.reaction, initial.duration)} punti</span>
       </li>`).join('')}</ol>
     </div>
-    ${note('Qui cambiano solo i pesi e il modello usa tre contenuti fissi. Un sistema reale può avere più obiettivi, usare molti segnali e aggiornare i punteggi con nuovi dati. Questa prova usa valori inventati per il calcolo e non registra le scelte.')}
+    ${note('Qui puoi cambiare il peso di due segnali e vedere come si riordinano tre contenuti. I feed reali possono tener conto di molte più informazioni e aggiornarsi mentre li usi. I numeri della prova sono inventati e le tue scelte non vengono registrate.')}
   `) + section('retroazione', 'Come cambiano le raccomandazioni', `
     ${learningDiagram('scroll')}
     ${readingNotes('scroll')}
@@ -191,7 +188,7 @@ function diritto(article) {
     <p>Gli articoli 73 e 75 del DPR 309/1990 distinguono condotte di rilevanza penale e illeciti amministrativi. Negli scenari qui sotto conta l’insieme delle circostanze.</p>
     <div class="editorial-disclosures">${scenarios.map(item => disclosure(item.title,
     `<p><strong>${e(item.outcome)}</strong></p>${paragraph(item.description)}`)).join('')}</div>
-    ${note('Gli esempi sono astratti e hanno finalità didattiche. La qualificazione giuridica di un caso reale richiede una valutazione specifica.')}
+    ${note('Nella realtà, le conseguenze dipendono anche dalle circostanze del singolo caso.')}
   `);
 }
 
@@ -199,9 +196,8 @@ function sostegno(article) {
   return section('film', 'Che cosa cambia per una famiglia', `
     <div class="family-reading"><header><h3><cite>Beautiful Boy</cite></h3><p class="film-meta">2018 · Felix van Groeningen</p></header><div>${paragraph(article.film)}
     ${paragraph('Il montaggio torna al legame fra padre e figlio prima delle ricadute. Questi ricordi aiutano a leggere l’ostinazione di David e la distanza che si crea quando non riesce a capire che cosa stia vivendo Nic. Un padre può ascoltare e offrire aiuto. Il film mostra quanto sia difficile accettare che la vicinanza, da sola, non consenta di decidere per un’altra persona.')}</div></div>
-  `) + section('aiuto', 'Dalla richiesta di aiuto al sostegno', `
-    <ol class="recovery-steps" role="list">${recovery.map((item, index) => `<li><span aria-hidden="true">0${index + 1}</span>${disclosure(item.title, paragraph(item.detail), 'recupero', index === 0)}</li>`).join('')}</ol>
-    ${note('Il percorso illustrato aiuta a orientarsi. Ogni persona può avere bisogni e tempi diversi.')}
+  `) + section('aiuto', 'Azioni per chiedere e offrire aiuto', `
+    <div class="support-actions">${recovery.map(item => disclosure(item.title, paragraph(item.detail))).join('')}</div>
   `) + section('interventi', 'Prevenire, intervenire presto, curare', `
     <dl class="health-rights">${recoveryLevels.map(item => `<div><dt>${e(item.name)}</dt><dd>${e(item.text)}</dd></div>`).join('')}</dl>
   `) + section('cure', 'Servizi pubblici e percorsi residenziali', `
@@ -238,7 +234,7 @@ export function renderEditorial(chapter, publication) {
           ${artwork(slug, base)}
         </div>
       </header>
-      <article class="shell feature-content">${renderers[slug](article)}${connections(slug, base)}</article>
+      <article class="shell feature-content">${renderers[slug](article)}</article>
       ${chapterTurn(slug, base)}
     </main>`,
   });

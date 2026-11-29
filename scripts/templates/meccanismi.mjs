@@ -1,6 +1,6 @@
 import { project } from '../../content/chapters.mjs';
 import { mechanisms } from '../../content/meccanismi.mjs';
-import { chapterTurn, connections, disciplineLine, escapeHtml, layout } from './shared.mjs';
+import { chapterTurn, disciplineLine, escapeHtml, layout } from './shared.mjs';
 
 const base = '../../';
 
@@ -70,7 +70,7 @@ export function renderMechanisms(chapter, publication) {
         <div class="chapter-hero-copy">
           <a class="back-link" href="${base}#capitoli">Indice dei capitoli</a>
           <p class="label chapter-kicker">Capitolo ${chapter.number} <span aria-hidden="true">/</span> ${escapeHtml(disciplineLine(chapter))}</p>
-          <h1>${escapeHtml(mechanisms.heading[0])}<br><em>${escapeHtml(mechanisms.heading[1])}</em></h1>
+          <h1><span>${escapeHtml(mechanisms.heading[0])}</span> <em>${escapeHtml(mechanisms.heading[1])}</em></h1>
           <p class="chapter-lead">${escapeHtml(mechanisms.introduction[0])}</p>
         </div>
         <span class="chapter-ordinal" aria-hidden="true">${chapter.number}</span>
@@ -84,7 +84,6 @@ export function renderMechanisms(chapter, publication) {
             <li><a href="#parole">Parole chiave</a></li>
             <li><a href="#ciclo">Il ciclo della dipendenza</a></li>
             <li><a href="#modello">Il modello biopsicosociale</a></li>
-            <li><a href="#collegamenti">Tra le discipline</a></li>
           </ul>
         </nav>
       </aside>
@@ -123,7 +122,6 @@ export function renderMechanisms(chapter, publication) {
     description: choice => `<dl class="model-notes"><div><dt>Fattore di rischio</dt><dd>${escapeHtml(choice.risk)}</dd></div><div><dt>Fattore protettivo</dt><dd>${escapeHtml(choice.protection)}</dd></div><div><dt>Un possibile intervento</dt><dd>${escapeHtml(choice.care)}</dd></div></dl>`,
   })}
         </section>
-        ${connections(chapter.slug, base)}
       </article>
     </div>
     ${chapterTurn(chapter.slug, base)}

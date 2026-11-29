@@ -8,9 +8,6 @@ function renderQuestion(item, index) {
   const number = index + 1;
   const chapter = chapters.find(candidate => candidate.slug === item.chapter);
   const review = `<a href="${chapterHref(chapter, base)}">Rileggi «${e(chapter.title)}»</a>`;
-  const next = number < quiz.length
-    ? `<a href="#domanda-${number + 1}">Domanda successiva</a>`
-    : '<a href="#bilancio-heading">Vai al riepilogo</a>';
   return `<li id="domanda-${number}" class="quiz-question" tabindex="-1">
     <form data-question data-correct="${item.correct}" hidden>
       <fieldset>
@@ -21,7 +18,7 @@ function renderQuestion(item, index) {
         <button type="submit" class="button button-outline">Verifica risposta</button>
         <div class="quiz-feedback" aria-live="polite">
           <p class="feedback-state" data-state></p>
-          <div data-explanation hidden><p>${e(item.explanation)}</p><div class="quiz-feedback-links">${review}${next}</div></div>
+          <div data-explanation hidden><p>${e(item.explanation)}</p><div class="quiz-feedback-links" data-review hidden>${review}</div></div>
         </div>
       </fieldset>
     </form>

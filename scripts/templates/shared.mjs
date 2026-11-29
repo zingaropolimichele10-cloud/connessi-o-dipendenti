@@ -1,5 +1,4 @@
 import { chapters, disciplines, project } from '../../content/chapters.mjs';
-import { bridges } from '../../content/percorso.mjs';
 
 export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -16,21 +15,6 @@ export function credits() {
     </div>
     <p>${escapeHtml(project.school)}<br>${escapeHtml(project.year)}</p>
   </div>`;
-}
-
-export function connections(slug, base = './') {
-  const { links, prompt } = bridges[slug];
-  return `<section id="collegamenti" class="topic-links" aria-labelledby="collegamenti-heading">
-    <div>
-      <h2 id="collegamenti-heading">Tra le discipline</h2>
-      ${prompt ? `<p class="topic-prompt">${escapeHtml(prompt)}</p>` : ''}
-    </div>
-    <ul role="list">${links.map(([target, why]) => {
-    const chapter = chapters.find(item => item.slug === target);
-    return `<li><a class="accent-${chapter.accent}" href="${chapterHref(chapter, base)}"><span>${chapter.number}</span> ${escapeHtml(chapter.title)}</a>
-      <p>${escapeHtml(why)}</p></li>`;
-  }).join('')}</ul>
-  </section>`;
 }
 
 export function chapterTurn(slug, base = './') {
@@ -96,10 +80,10 @@ export function layout({ title, description, base = './', page, body, stylesheet
   ${body}
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a class="brand" href="${home ? '#inizio' : base}">
+      ${home ? '<div class="brand">' : `<a class="brand" href="${base}">`}
         <img src="${base}assets/marchio.svg" width="36" height="36" alt="">
         <span>${escapeHtml(project.title)}</span>
-      </a>
+      ${home ? '</div>' : '</a>'}
       ${credits()}
     </div>
   </footer>

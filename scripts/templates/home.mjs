@@ -1,6 +1,6 @@
 import { chapters, disciplines, project } from '../../content/chapters.mjs';
 import { parts } from '../../content/percorso.mjs';
-import { chapterHref, credits, disciplineLine, escapeHtml, layout } from './shared.mjs';
+import { chapterHref, disciplineLine, escapeHtml, layout } from './shared.mjs';
 
 function renderChapter(chapter) {
   const title = escapeHtml(chapter.title);
@@ -34,18 +34,12 @@ export function renderHome(publication) {
     <section class="hero">
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <p class="label hero-kicker"><span aria-hidden="true"></span> ${escapeHtml(project.headline)}</p>
           <h1>Connessi o<br><em>dipendenti?</em></h1>
           <p class="hero-question">${escapeHtml(project.lead)}</p>
-          <a class="button" href="#capitoli">Esplora il percorso</a>
         </div>
         <figure class="cover-figure">
           <img src="./assets/fili.svg" width="640" height="520" alt="" fetchpriority="high">
-          <figcaption>Fili che si stringono. Una figura per raccontare come la ripetizione può ridurre il margine di scelta.</figcaption>
         </figure>
-      </div>
-      <div class="shell hero-meta">
-        ${credits()}
       </div>
     </section>
     <section class="shell editorial-section intro" aria-labelledby="intro-heading">
@@ -63,7 +57,7 @@ export function renderHome(publication) {
     </section>
     <section id="discipline" class="shell editorial-section discipline-section" aria-labelledby="discipline-heading">
       <div class="section-heading">
-        <h2 id="discipline-heading">Per disciplina</h2>
+        <h2 id="discipline-heading">Suddivisione per disciplina</h2>
       </div>
       <div class="discipline-list">${disciplines.map(renderDiscipline).join('')}</div>
     </section>

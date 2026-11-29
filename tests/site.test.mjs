@@ -123,10 +123,20 @@ test('l’indice espone nove capitoli, sei discipline e i crediti con lo stesso 
   }
   for (const discipline of disciplines) assert.ok(html.includes(`<summary><span>${discipline.name}</span></summary>`));
   for (const author of [project.authors[0], project.authors[1] + '.']) {
-    assert.equal(html.split(`<strong>${author}</strong>`).length - 1, 2);
+    assert.equal(html.split(`<strong>${author}</strong>`).length - 1, 1);
   }
+  assert.match(html, /id="discipline-heading">Suddivisione per disciplina/);
+  assert.doesNotMatch(html, /hero-kicker|hero-meta|Esplora il percorso|Fili che si stringono/);
+  assert.doesNotMatch(html.split('<footer class="site-footer">')[1], /href="#inizio"/);
+  assert.match(html, /<a href="#capitoli">Capitoli<\/a>/);
+  assert.match(html, /<a href="#discipline">Discipline<\/a>/);
   for (const url of pages.slice(1)) {
     const innerPage = await (await fetch(url)).text();
+    assert.doesNotMatch(innerPage, /Tra le discipline|#collegamenti/);
+    if (url.pathname.includes('/capitoli/')) {
+      assert.match(innerPage, /class="label chapter-kicker">Capitolo/);
+      assert.match(innerPage, /aria-label="Prosegui la lettura"/);
+    }
     for (const author of [project.authors[0], project.authors[1] + '.']) assert.equal(innerPage.split(`<strong>${author}</strong>`).length - 1, 1);
   }
 });
@@ -195,10 +205,15 @@ test('dati, metadati statistici e quiz sono presenti nelle pagine corrette', asy
   for (const item of survey) assert.ok(data.includes(`<strong>${item.value}%</strong>`));
   for (const item of services) assert.ok(data.includes(`<dd>${item.value}</dd>`));
   assert.match(data, /ESPAD Italia 2025 · Studenti in Italia, 15–19 anni/);
-  assert.match(data, /20%<\/strong>[\s\S]*?indicatore di frequenza/);
+  assert.match(data, /Sigarette: almeno una volta nell’anno<\/span><strong>37%/);
+  assert.match(data, /Sigarette: consumo quotidiano<\/span><strong>20%/);
+  assert.doesNotMatch(data, /survey-spotlight|smoking-comparison|consumo occasionale/);
   const quizPage = await (await fetch(new URL('quiz/', homepage))).text();
   assert.equal((quizPage.match(/data-question data-correct=/g) ?? []).length, 12);
   for (const question of quiz) assert.ok(question.options[question.correct] && question.explanation);
+  assert.equal((quizPage.match(/data-review hidden/g) ?? []).length, 12);
+  assert.doesNotMatch(quizPage, /Domanda successiva|Vai al riepilogo/);
+  assert.match(quizPage, /Il filo del percorso/);
 });
 
 test('i calcoli deterministici coprono casi di riferimento e limiti', () => {

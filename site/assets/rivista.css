@@ -42,7 +42,6 @@ body { background: var(--background); }
   padding-block: clamp(2.1rem, 5.8vw, 6rem);
 }
 .hero-copy { padding: 0; }
-.hero-kicker { color: var(--pink); }
 .hero h1 {
   font: 500 clamp(4rem, 8.4vw, 9.1rem)/.86 var(--book);
   letter-spacing: -.073em;
@@ -50,18 +49,9 @@ body { background: var(--background); }
   text-wrap: nowrap;
 }
 .hero h1 em { color: var(--lime); font-size: 1.1em; }
-.hero-question { max-inline-size: 25ch; font-size: clamp(1.17rem, 1.95vw, 1.65rem); line-height: 1.27; }
+.hero-question { max-inline-size: 25ch; font-size: clamp(1.17rem, 1.95vw, 1.65rem); line-height: 1.27; margin-block-end: 0; }
 .cover-figure { align-self: center; max-inline-size: 41rem; }
 .cover-figure img { width: 100%; height: auto; }
-.cover-figure figcaption {
-  margin-block-start: .7rem;
-  max-inline-size: 49ch;
-  font-size: .91rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-.hero-meta .credits { border-block-start-color: var(--control-line); }
-.hero-meta .authors strong { color: var(--text); }
 .page-home .intro { padding-block: clamp(2.7rem, 5.7vw, 5rem); }
 .page-home .intro p { font-family: var(--book); line-height: 1.44; }
 .editorial-index .chapter-map > section { border-block-start: 2px solid var(--lime); padding-block-start: .65rem; }
@@ -71,9 +61,6 @@ body { background: var(--background); }
 
 h2 { font: 500 clamp(2rem, 4.5vw, 4.25rem)/1.04 var(--book); letter-spacing: -.045em; text-wrap: pretty; }
 .feature h2, .article-section h2 { font: 500 clamp(2rem, 4vw, 3.75rem)/1.05 var(--book); letter-spacing: -.045em; }
-.topic-links h2 { font: 500 clamp(1.8rem, 3.5vw, 3.1rem)/1.06 var(--book); letter-spacing: -.043em; }
-.topic-links { margin-block-start: clamp(2.7rem, 6vw, 5.5rem); }
-.topic-links li p { font-size: .97rem; }
 .feature + .feature, .article-section + .article-section { margin-block-start: clamp(3.4rem, 6.9vw, 6.4rem); }
 .feature-hero h1, .chapter-hero h1 {
   font: 500 clamp(3.45rem, 7.2vw, 7.55rem)/.91 var(--book);
@@ -101,7 +88,9 @@ h2 { font: 500 clamp(2rem, 4.5vw, 4.25rem)/1.04 var(--book); letter-spacing: -.0
 }
 .chapter-hero .chapter-ordinal { -webkit-text-stroke-color: #819792; }
 .chapter-hero .chapter-kicker, .feature-scroll .chapter-kicker { color: #f2c69c; }
-.chapter-hero h1 em { color: #f6d8b3; }
+.chapter-hero h1 { line-height: 1.12; }
+.chapter-hero h1 span, .chapter-hero h1 em { display: block; }
+.chapter-hero h1 em { color: #f6d8b3; line-height: 1.12; margin-block-start: .17em; }
 .article-nav { border-inline-end: 1px solid var(--line); }
 .article-nav nav { padding-inline-end: .8rem; }
 .glossary > div { border-block-start-width: 2px; }
@@ -163,6 +152,11 @@ h2 { font: 500 clamp(2rem, 4.5vw, 4.25rem)/1.04 var(--book); letter-spacing: -.0
 .feature-liberta .teaching-diagram { max-inline-size: 38rem; }
 .feature-liberta .reflection { padding-inline-start: 0; }
 .feature-liberta .film-strip { background: #eee5ef; }
+.film-editions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-start: 1.25rem; }
+.film-editions section { padding-inline-end: clamp(1rem, 3vw, 2rem); }
+.film-editions section + section { border-inline-start: 1px solid var(--control-line); padding-inline: clamp(1rem, 3vw, 2rem) 0; }
+.film-editions h4 { margin: 0 0 .45rem; font-size: 1.12rem; }
+.film-reflection { margin-block-start: 1.3rem; }
 
 .feature-scroll { --accent: #235c58; }
 .feature-scroll .feature-hero-grid { max-inline-size: 83rem; }
@@ -191,9 +185,14 @@ h2 { font: 500 clamp(2rem, 4.5vw, 4.25rem)/1.04 var(--book); letter-spacing: -.0
 .family-reading h3 { color: var(--accent); font: italic 400 clamp(2.1rem, 4.2vw, 3.55rem)/1 var(--serif); }
 .family-reading h3 cite { font-style: inherit; }
 .family-reading > p { max-inline-size: 59ch; }
-.feature-sostegno .recovery-steps { max-inline-size: 55rem; }
 .family-reading > div { max-inline-size: 59ch; }
 .family-reading > div p + p { margin-block-start: .8rem; }
+.support-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; align-items: start; max-inline-size: 55rem; }
+.support-actions details { border: 1px solid var(--line); padding-inline: 1rem; }
+.support-actions details:first-child { grid-column: 1 / -1; border-inline-start: 3px solid var(--accent); background: #f1e0d9; }
+.support-actions summary { cursor: pointer; font-weight: 700; min-block-size: 48px; padding-block: .75rem; }
+.support-actions summary::marker { color: var(--accent); }
+.support-actions p { padding-block: 0 .95rem; }
 .argument-notes { display: grid; gap: 1.2rem; max-inline-size: 66ch; }
 .argument-notes section, .health-rights > div { border-block-start: 1px solid var(--line); padding-block-start: .75rem; }
 .argument-notes h3, .health-rights dt { font-size: 1.12rem; font-weight: 700; margin-block-end: .4rem; }
@@ -236,7 +235,9 @@ h2 { font: 500 clamp(2rem, 4.5vw, 4.25rem)/1.04 var(--book); letter-spacing: -.0
   .anatomy-label, .feature-nicotina .teaching-diagram svg text { font-size: 24px; }
   .feature-nicotina .anatomy-figure { max-block-size: none; }
   .feature-nicotina .product-comparison article + article { border-inline-start: 0; border-block-start: 1px solid var(--line); }
-  .family-reading { grid-template-columns: 1fr; }
+  .family-reading, .support-actions, .film-editions { grid-template-columns: 1fr; }
+  .film-editions section { padding-inline: 0; }
+  .film-editions section + section { border-inline-start: 0; border-block-start: 1px solid var(--line); padding: .85rem 0 0; margin-block-start: .85rem; }
   .feature-scroll .feed-list { border-inline-start: 0; }
   .law-plate { display: none; }
 }

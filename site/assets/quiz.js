@@ -24,6 +24,7 @@ if (quiz) {
       const correct = choice.value === form.dataset.correct;
       state.textContent = correct ? 'Risposta corretta.' : 'Risposta da rivedere.';
       state.dataset.result = correct ? 'correct' : 'review';
+      explanation.querySelector('[data-review]').hidden = correct;
       explanation.hidden = false;
       answered.add(form);
       updateCount();
