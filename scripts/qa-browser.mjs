@@ -132,11 +132,11 @@ try {
   assert.equal(new URL(page.url()).hash, '#capitoli');
   await page.getByRole('link', { name: /Quando perdiamo il controllo/ }).first().click();
   assert.match(page.url(), /capitoli\/meccanismi\/$/);
-  const title = page.locator('.chapter-hero h1');
   for (const width of [320, 375, 414, 480, 507, 600, 640, 667, 735, 736, 737, 768, 820, 834, 1024]) {
-    await page.setViewportSize({ width, height: 820 });
-    await verifyWidth(page, `Titolo capitolo 01 a ${width} px`);
-    const gap = await title.evaluate(h1 => {
+    const sample = await newPage({ viewport: { width, height: 820 } });
+    await visit(sample.page, 'capitoli/meccanismi/');
+    await verifyWidth(sample.page, `Titolo capitolo 01 a ${width} px`);
+    const gap = await sample.page.locator('.chapter-hero h1').evaluate(h1 => {
       const bounds = element => {
         const range = document.createRange();
         range.selectNodeContents(element);
@@ -148,11 +148,11 @@ try {
     });
     assert.ok(gap >= 0, `Titolo capitolo 01 a ${width} px: sovrapposizione di ${-gap} px`);
     if (width === 507 || width === 640) {
-      await page.locator('.chapter-hero').screenshot({ path: join(screenshots, `titolo-finestra-${width}.png`) });
+      await sample.page.locator('.chapter-hero').screenshot({ path: join(screenshots, `titolo-finestra-${width}.png`) });
     }
+    await sample.context.close();
   }
   interactions.push('Titolo del capitolo 01 verificato a 15 larghezze da 320 a 1024 px');
-  await page.setViewportSize(viewports[0].viewport);
   await page.locator('.article-nav a[href="#ciclo"]').click();
   const cycle = page.locator('[data-explorer]').first();
   await cycle.getByRole('radio', { name: 'Stimolo' }).focus();
@@ -231,13 +231,15 @@ try {
   await visit(page, 'capitoli/liberta/');
   const editions = page.locator('.film-editions > section');
   assert.deepEqual(await editions.locator('h4').allTextContents(), ['1974 · Karel Reisz', '2014 · Rupert Wyatt']);
-  const sameLine = () => editions.evaluateAll(items => items[0].getBoundingClientRect().top === items[1].getBoundingClientRect().top);
-  assert.equal(await sameLine(), true);
-  await page.setViewportSize(viewports[1].viewport);
-  assert.equal(await sameLine(), true);
-  await page.setViewportSize(viewports[2].viewport);
-  assert.equal(await sameLine(), false);
-  await page.setViewportSize(viewports[0].viewport);
+  const sameLine = screen => screen.locator('.film-editions > section')
+    .evaluateAll(items => items[0].getBoundingClientRect().top === items[1].getBoundingClientRect().top);
+  assert.equal(await sameLine(page), true);
+  for (const { id, viewport } of viewports.slice(1)) {
+    const sample = await newPage({ viewport });
+    await visit(sample.page, 'capitoli/liberta/');
+    assert.equal(await sameLine(sample.page), id === 'tablet');
+    await sample.context.close();
+  }
   interactions.push('Disclosures dei capitoli, azioni di aiuto indipendenti e confronto dei film a una e due colonne');
 
   await visit(page, 'quiz/');
